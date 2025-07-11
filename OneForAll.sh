@@ -10,6 +10,7 @@ pip3 install -r requirements.txt
 
 python3 oneforall.py --target cloudimg.io run  
 
+cd ../
 lines=$(find ./OneForAll/ -name "*.csv")
 
 tmp=""
