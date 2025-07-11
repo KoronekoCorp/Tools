@@ -1,38 +1,8 @@
-import { JSDOM } from 'jsdom'
-import { writeFile, readFile } from "fs/promises"
+import { readFile, writeFile } from "fs/promises";
 
-async function loadData() {
-    try {
-        return await readFile("rss.html", "utf-8")
-    } catch {
-        const r = await (await fetch(`https://crt.sh/?q=cloudimg.io`)).text()
-        await writeFile("rss.html", r)
-        return r
-    }
-}
-
-function analysis(data: string) {
-    const dom = new JSDOM(data)
-    const all = Array.from(dom.window.document.querySelectorAll("td tr")).slice(1).map(i => {
-        return {
-            t: i.children[3].innerHTML,
-            n: i.children[5].innerHTML
-        }
-    })
-    const fin: string[] = []
-    const now = Date.now()
-    for (const i of all) {
-        if (new Date(i.t).getTime() >= now) {
-            i.n.split("<br>").forEach((j) => {
-                if (!fin.includes(j)) fin.push(j)
-            })
-        }
-    }
-    return fin
-}
 
 async function check(urls: string[]) {
-    const image = "https://koroneko.co/img/1.png"
+    const image = "https://cos.elysia.rip/1.png"
     const fin: { name: string, status: number, length: string }[] = []
     const t = Date.now()
     const meta = await fetch(image)
@@ -53,7 +23,7 @@ async function check(urls: string[]) {
                     fin.push({ name: i, status: r.status, length: r.headers.get("content-length") as string })
                 }
                 console.log("INFO", i, r.status, r.headers.get("content-length"), r.headers.get("x-resource-status"))
-            } catch {
+            } catch (e) {
                 console.log("ERROR", i)
             }
 
@@ -62,11 +32,11 @@ async function check(urls: string[]) {
     return fin
 }
 
-loadData()
-    .then((e) => {
-        // writeFile("img.json", JSON.stringify(analysis(e)))
-        check(analysis(e))
-            .then((e) => {
-                writeFile("img.json", JSON.stringify(e))
-            })
-    })
+
+
+readFile("./oneforall.txt", "utf-8").then(async (data) => {
+    const urls = data.split("\n").map(i => i.trim())
+    const results = await check(urls);
+    console.log("RESULTS", results);
+    await writeFile("./img.json", JSON.stringify(results, null, 2));
+})

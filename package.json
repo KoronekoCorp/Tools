@@ -4,7 +4,8 @@
   "description": "tools",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "simple": "tsc src/cloudimage.ts && node src/cloudimage.js",
+    "more": "npx tsc src/more.ts && node src/more.js"
   },
   "author": "KoronekoCorp",
   "license": "MIT",
