@@ -29,7 +29,6 @@ jobs:
         npm run more
     
     - name: Upload tmp Imgae
-      if:  ${{ steps.gif-check.outputs.GIF_CONTROL == 'true' }}
       uses: actions/upload-artifact@v4
       with:
         name: ${{ github.run_id }}
