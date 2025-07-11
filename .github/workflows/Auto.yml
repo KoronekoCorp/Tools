@@ -1,6 +1,9 @@
 name: Auto
 on:
   workflow_dispatch:
+  push:
+  schedule:
+    - cron: "0 15 9 * *"
     
 jobs:
   auto:

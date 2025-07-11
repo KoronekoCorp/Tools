@@ -8,9 +8,9 @@ cd OneForAll/
 python3 -m pip install -U pip setuptools wheel
 pip3 install -r requirements.txt 
 
-python3 oneforall.py --target cloudimg.io --valid=True run  
+python3 oneforall.py --target cloudimg.io run  
 
-lines=$(find ./OneForAll/results/ -name "*.csv")
+lines=$(find ./OneForAll/ -name "*.csv")
 
 tmp=""
 while IFS= read -r line; do
