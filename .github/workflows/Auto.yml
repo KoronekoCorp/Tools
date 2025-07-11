@@ -1,0 +1,33 @@
+name: Auto
+on:
+  workflow_dispatch:
+    
+jobs:
+  auto:
+    runs-on: ubuntu-latest
+  
+    steps:                          
+    - name: checkout main
+      uses: actions/checkout@v2
+      with:
+        ref: main
+               
+    - name: Prepare
+      run: |
+        npm i
+        
+    - name: Get sub Domains
+      continue-on-error: true
+      run: |
+        bash OneForAll.sh
+    
+    - name: Check
+      run: |
+        npm run more
+    
+    - name: Upload tmp Imgae
+      if:  ${{ steps.gif-check.outputs.GIF_CONTROL == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ github.run_id }}
+        path: ./img.json
