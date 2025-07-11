@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "fs/promises";
+import { exit } from "process";
 
 
 async function check(urls: string[]) {
@@ -39,4 +40,5 @@ readFile("./oneforall.txt", "utf-8").then(async (data) => {
     const results = await check(urls);
     console.log("RESULTS", results);
     await writeFile("./img.json", JSON.stringify(results, null, 2));
+    exit()
 })
